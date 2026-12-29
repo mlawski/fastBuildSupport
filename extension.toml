@@ -11,4 +11,4 @@ snippets = ["./snippets/fastbuild.json"]
 
 [grammars.fastbuild]
 repository = "https://github.com/mlawski/tree-sitter-fastbuild"
-rev = "84ffa0029683ea4e4f51f1519e4f6815825daf5d"
+rev = "24ab6cd58699139cb2fda476808ff58f7010fe81"
