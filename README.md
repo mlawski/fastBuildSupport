@@ -9,8 +9,10 @@ pinned by commit SHA (`rev`) in [`extension.toml`](extension.toml).
 
 ## Features
 
-> **Status: TBA.** `0.0.1` is scaffold only — none of the features below are
-> implemented yet. They land step by step, and this list will be updated as they ship.
+> **Status:** highlighting, outline and the editing aids are implemented and
+> verified against the pinned grammar; the `fbuild` build task ships with this
+> repo (its Zed-side loading will be confirmed at dev-install). Snippets are still
+> **TBA** — they land in the next step.
 
 - Syntax highlighting (comments, strings, preprocessor, functions, properties)
 - Outline: targets, functions, `#define`s, top-level variables
@@ -36,9 +38,36 @@ the real error.
 
 Not published yet.
 
+## Build tasks
+
+The extension ships `fbuild` language tasks: a gutter ▶ next to every buildable
+target (`Library( 'core' )` → `fbuild core -ide -summary`) plus four `task: spawn`
+entries (build / rebuild target, current file as config, show targets).
+
+If tasks do not show up in your project, or your BFF file is not at the worktree
+root, use a project-level `.zed/tasks.json` instead — it works regardless:
+
+```jsonc
+// .zed/tasks.json  (project root, next to fbuild.bff)
+[
+  { "label": "fbuild all",        "command": "fbuild", "args": ["all", "-ide", "-summary"], "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "fbuild all -cache", "command": "fbuild", "args": ["all", "-cache"],          "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "fbuild clean all",  "command": "fbuild", "args": ["all", "-clean"],           "cwd": "$ZED_WORKTREE_ROOT" },
+  { "label": "fbuild compdb",     "command": "fbuild", "args": ["-compdb", "all"],          "cwd": "$ZED_WORKTREE_ROOT" }
+]
+```
+
+Notes:
+
+- After `fbuild -compdb <target>`, `compile_commands.json` appears in the worktree
+  root — clangd can use it for C/C++ navigation (planned together with the
+  language server).
+- BFF not at the worktree root? Pass `-config path/to/fbuild.bff` — `fbuild` does
+  **not** search parent directories.
+
 ## Settings recipes
 
-_None yet — tasks and snippets land in later steps._
+_None yet — snippets land in the next step._
 
 ## License
 
