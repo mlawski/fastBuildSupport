@@ -82,7 +82,7 @@ def main():
         out = r.stdout + r.stderr
         count = out.count("capture: ")
         minimum = MIN_CAPTURES.get(q.stem)
-        err = re.search(r"^.*(Query compilation failed|Query error).*$", out, re.M)
+        err = re.search(r"^.*(Query compilation failed|Query error).*$", out, re.MULTILINE)
         if err:
             print(f"FAIL {q.name}: {err.group(0).strip()}")
             failed += 1
