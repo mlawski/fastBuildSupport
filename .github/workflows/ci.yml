@@ -1,0 +1,11 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  queries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: tree-sitter/setup-action/cli@v2
+      - name: Check queries against the pinned grammar
+        run: |
+          python3 scripts/check-queries.py
