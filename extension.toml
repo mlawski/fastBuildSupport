@@ -1,0 +1,14 @@
+# All top-level keys (including snippets) MUST come before the first [table],
+# otherwise TOML silently moves them into that table.
+id = "fastbuild"
+name = "FASTBuild"
+version = "0.0.1"
+schema_version = 1
+authors = ["Marcin Lawski <lawski.marcin@gmail.com>"]
+description = "FASTBuild (.bff) support: syntax highlighting, outline, snippets and build tasks."
+repository = "https://github.com/mlawski/fastBuildSupport"
+snippets = ["./snippets/fastbuild.json"]
+
+[grammars.fastbuild]
+repository = "https://github.com/mlawski/tree-sitter-fastbuild"
+rev = "84ffa0029683ea4e4f51f1519e4f6815825daf5d"

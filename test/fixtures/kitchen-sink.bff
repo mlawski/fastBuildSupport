@@ -1,0 +1,60 @@
+// Kitchen-sink fixture for query checks
+; semicolon comment
+#once
+#import PATH
+#define USE_CLANG
+#include "common.bff"
+
+#if __WINDOWS__
+    .Platform = 'Windows'
+#elif __LINUX__
+    .Platform = 'Linux'
+#else
+    #error Unsupported platform
+#endif
+
+#if exists( ENV_TOKEN ) && !USE_CLANG
+    .Dummy = 'x'
+#endif
+
+.Version = '1.0'
+.Flags   = { '-c', '-O2' }
+.Flags   + '-g'
+.Toolset =
+[
+    .Compiler = 'clang'
+    .Level    = 3
+]
+
+Settings
+{
+    .CachePath = 'cache/'
+    .ApiToken  = 'not-a-real-token'
+}
+
+function MakeLib( .Name, .Dir )
+{
+    Library( '$Name$' )
+    {
+        .Compiler           = 'clang'
+        .CompilerOptions    = '-c "%1" -o "%2" -D"A=^$B"'
+        .CompilerInputPath  = '$Dir$/'
+        .CompilerOutputPath = 'out/$Name$/'
+        .Librarian          = 'ar'
+        .LibrarianOptions   = 'rcs %2 %1'
+        .LibrarianOutput    = 'out/lib/$Name$.a'
+    }
+}
+
+ForEach( .Item in .Flags )
+{
+    Print( '$Item$' )
+}
+
+{
+    .Scoped = 'inner'
+    ^Outer  = 'set-in-parent'
+    Using( .Toolset )
+}
+
+Alias( 'all' ) { .Targets = { 'core', 'tools' } }

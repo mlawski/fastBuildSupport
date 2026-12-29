@@ -1,0 +1,72 @@
+#once
+
+// Minimal but semantically valid project covering every snippet's target type
+// (Alias, ObjectList, Library, Executable, Unity, Copy, Exec, Test + Compiler/Settings).
+// Verified: fbuild 1.21 -config snippets.bff -showtargets -> exit 0 (Linux, clang/ar from /usr/bin).
+
+Settings
+{
+    .CachePath = 'out/cache/'
+}
+
+Compiler( 'clang' )
+{
+    .Executable = '/usr/bin/clang'
+}
+
+ObjectList( 'objects' )
+{
+    .Compiler           = 'clang'
+    .CompilerOptions    = '-c %1 -o %2'
+    .CompilerInputPath  = 'src/'
+    .CompilerOutputPath = 'out/obj/'
+}
+
+Unity( 'unity' )
+{
+    .UnityInputPath  = 'src/'
+    .UnityOutputPath = 'out/unity/'
+}
+
+Library( 'mylib' )
+{
+    .Compiler           = 'clang'
+    .CompilerOptions    = '-c %1 -o %2'
+    .CompilerInputPath  = 'src/'
+    .CompilerOutputPath = 'out/obj-lib/'
+    .Librarian          = '/usr/bin/ar'
+    .LibrarianOptions   = 'rcs %2 %1'
+    .LibrarianOutput    = 'out/lib/mylib.a'
+}
+
+Executable( 'myapp' )
+{
+    .Linker        = '/usr/bin/clang'
+    .LinkerOptions = '%1 -o %2'
+    .LinkerOutput  = 'out/bin/myapp'
+    .Libraries     = { 'mylib' }
+}
+
+Copy( 'copy-main' )
+{
+    .Source = 'src/main.cpp'
+    .Dest   = 'out/copy/'
+}
+
+Exec( 'gen-version' )
+{
+    .ExecExecutable = '/bin/true'
+    .ExecArguments  = ''
+    .ExecOutput     = 'out/version.txt'
+}
+
+Test( 'run-tests' )
+{
+    .TestExecutable = 'out/bin/myapp'
+    .TestOutput     = 'out/test.log'
+}
+
+Alias( 'all' )
+{
+    .Targets = { 'objects', 'unity', 'mylib', 'myapp', 'copy-main', 'gen-version', 'run-tests' }
+}
