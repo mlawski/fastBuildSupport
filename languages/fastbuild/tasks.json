@@ -1,0 +1,34 @@
+[
+  {
+    "label": "fbuild: build $ZED_CUSTOM_fastbuild_target",
+    "command": "fbuild",
+    "args": ["$ZED_CUSTOM_fastbuild_target", "-ide", "-summary"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "tags": ["fastbuild-target"],
+    "reveal": "always",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "fbuild: rebuild $ZED_CUSTOM_fastbuild_target",
+    "command": "fbuild",
+    "args": ["$ZED_CUSTOM_fastbuild_target", "-clean", "-ide", "-summary"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "tags": ["fastbuild-target"],
+    "reveal": "always"
+  },
+  {
+    "label": "fbuild: use current file as config",
+    "command": "fbuild",
+    "args": ["-config", "$ZED_FILE", "-ide", "-summary"],
+    "cwd": "$ZED_DIRNAME",
+    "reveal": "always"
+  },
+  {
+    "label": "fbuild: show targets",
+    "command": "fbuild",
+    "args": ["-showtargets"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "reveal": "always"
+  }
+]
