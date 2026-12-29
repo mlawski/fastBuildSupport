@@ -1,0 +1,152 @@
+{
+  "Alias": {
+    "prefix": "alias",
+    "body": ["Alias( '${1:all}' )", "{", "\t.Targets = { '${2:target}' }", "}"],
+    "description": "Alias target"
+  },
+  "Compiler": {
+    "prefix": "compiler",
+    "body": ["Compiler( '${1:clang}' )", "{", "\t.Executable = '${2:path/to/compiler}'", "}"],
+    "description": "Compiler definition"
+  },
+  "Settings": {
+    "prefix": "settings",
+    "body": ["Settings", "{", "\t.CachePath = '${1:cache/}'", "}"],
+    "description": "Settings block"
+  },
+  "ObjectList": {
+    "prefix": "objectlist",
+    "body": [
+      "ObjectList( '${1:name}' )",
+      "{",
+      "\t.Compiler            = '${2:clang}'",
+      "\t.CompilerOptions     = '${3:-c %1 -o %2}'",
+      "\t.CompilerInputPath   = '${4:src/}'",
+      "\t.CompilerOutputPath  = '${5:out/obj/}'",
+      "}"
+    ],
+    "description": "ObjectList target"
+  },
+  "Library": {
+    "prefix": "library",
+    "body": [
+      "Library( '${1:name}' )",
+      "{",
+      "\t.Compiler            = '${2:clang}'",
+      "\t.CompilerOptions     = '${3:-c %1 -o %2}'",
+      "\t.CompilerInputPath   = '${4:src/}'",
+      "\t.CompilerOutputPath  = '${5:out/obj/}'",
+      "\t.Librarian           = '${6:ar}'",
+      "\t.LibrarianOptions    = '${7:rcs %2 %1}'",
+      "\t.LibrarianOutput     = '${8:out/lib/name.a}'",
+      "}"
+    ],
+    "description": "Library target"
+  },
+  "Executable": {
+    "prefix": "executable",
+    "body": [
+      "Executable( '${1:name}' )",
+      "{",
+      "\t.Linker        = '${2:clang}'",
+      "\t.LinkerOptions = '${3:%1 -o %2}'",
+      "\t.LinkerOutput  = '${4:out/bin/name}'",
+      "\t.Libraries     = { '${5:lib-target}' }",
+      "}"
+    ],
+    "description": "Executable target"
+  },
+  "Unity": {
+    "prefix": "unity",
+    "body": [
+      "Unity( '${1:name-unity}' )",
+      "{",
+      "\t.UnityInputPath  = '${2:src/}'",
+      "\t.UnityOutputPath = '${3:out/unity/}'",
+      "}"
+    ],
+    "description": "Unity (jumbo) build target"
+  },
+  "Copy": {
+    "prefix": "copy",
+    "body": ["Copy( '${1:name}' )", "{", "\t.Source = '${2:from}'", "\t.Dest   = '${3:to/}'", "}"],
+    "description": "Copy target"
+  },
+  "Exec": {
+    "prefix": "exec",
+    "body": [
+      "Exec( '${1:name}' )",
+      "{",
+      "\t.ExecExecutable = '${2:tool}'",
+      "\t.ExecOutput     = '${3:out/file}'",
+      "\t.ExecArguments  = '${4:%1 %2}'",
+      "}"
+    ],
+    "description": "Exec target"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": ["Test( '${1:name}' )", "{", "\t.TestExecutable = '${2:out/bin/tests}'", "\t.TestOutput     = '${3:out/test.log}'", "}"],
+    "description": "Test target"
+  },
+  "ForEach": {
+    "prefix": "foreach",
+    "body": ["ForEach( .${1:Item} in .${2:Items} )", "{", "\t$0", "}"],
+    "description": "ForEach loop"
+  },
+  "If": {
+    "prefix": "if",
+    "body": ["If( ${1:.Flag} )", "{", "\t$0", "}"],
+    "description": "If function"
+  },
+  "Using": {
+    "prefix": "using",
+    "body": "Using( .${1:Struct} )",
+    "description": "Using( struct )"
+  },
+  "Function": {
+    "prefix": "function",
+    "body": ["function ${1:Name}( .${2:Arg} )", "{", "\t$0", "}"],
+    "description": "User function"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [".${1:Name} =", "[", "\t.${2:Prop} = '${3:value}'", "]"],
+    "description": "Struct"
+  },
+  "#if": {
+    "prefix": "#if",
+    "body": ["#if ${1:__WINDOWS__}", "\t$0", "#endif"],
+    "description": "#if / #endif"
+  },
+  "#if else": {
+    "prefix": "#ifelse",
+    "body": ["#if ${1:__WINDOWS__}", "\t$2", "#else", "\t$0", "#endif"],
+    "description": "#if / #else / #endif"
+  },
+  "#include": {
+    "prefix": "#include",
+    "body": "#include \"${1:file.bff}\"",
+    "description": "#include a BFF file"
+  },
+  "#once": {
+    "prefix": "#once",
+    "body": "#once",
+    "description": "Include guard"
+  },
+  "Platform block": {
+    "prefix": "platform",
+    "body": [
+      "#if __WINDOWS__",
+      "\t.Platform = 'Windows'",
+      "#endif",
+      "#if __LINUX__",
+      "\t.Platform = 'Linux'",
+      "#endif",
+      "#if __OSX__",
+      "\t.Platform = 'OSX'",
+      "#endif"
+    ],
+    "description": "Per-platform variable"
+  }
+}

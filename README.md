@@ -9,10 +9,9 @@ pinned by commit SHA (`rev`) in [`extension.toml`](extension.toml).
 
 ## Features
 
-> **Status:** highlighting, outline and the editing aids are implemented and
-> verified against the pinned grammar; the `fbuild` build task ships with this
-> repo (its Zed-side loading will be confirmed at dev-install). Snippets are still
-> **TBA** — they land in the next step.
+> **Status:** highlighting, outline, editing aids, build tasks and snippets are
+> implemented and verified against the pinned grammar (query captures, snippet
+> parse checks, fbuild semantics); Zed-side behaviour is confirmed at dev-install.
 
 - Syntax highlighting (comments, strings, preprocessor, functions, properties)
 - Outline: targets, functions, `#define`s, top-level variables
@@ -67,7 +66,7 @@ Notes:
 
 ## Settings recipes
 
-_None yet — snippets land in the next step._
+_None yet._
 
 ## License
 
